@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}
+<section class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h2>Student attendance</h2><p class="subheading">Manage individual student records. Removing a student keeps their attendance history.</p></div><a class="button" href="{{url_for('admin')}}">← Admin dashboard</a></section>
+<div class="tablewrap"><table><thead><tr><th>Student name</th><th>Batch</th><th>Batch number</th><th>Action</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="student-name-cell">{{r.stu_name}}</td><td><span class="batch-tag">{{r.batch_nm}}</span></td><td class="mono-cell">{{r.batch_no}}</td><td><form method="post" action="{{url_for('delete_student',batch_no=r.batch_no)}}" onsubmit="return confirm('Remove {{r.stu_name|e}} from the active student list? Attendance history will be kept.');"><button class="button-danger">Delete student</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="empty-state">No active student records.</td></tr>{% endfor %}</tbody></table></div>
+<p class="hint">Delete actions deactivate records instead of erasing them permanently. This protects attendance history and avoids breaking reports.</p>
+{% endblock %}

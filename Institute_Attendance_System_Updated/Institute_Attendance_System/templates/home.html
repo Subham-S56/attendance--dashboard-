@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}
+<section class="page-heading">
+  <div><span class="eyebrow">DAILY OVERVIEW</span><h2>Today's attendance</h2><p class="subheading">Attendance summary for <strong>{{day}}</strong></p></div>
+  <a class="button button-primary" href="{{url_for('student_login')}}">Mark / correct attendance <span aria-hidden="true">→</span></a>
+</section>
+<div class="metric-grid">
+  <article class="metric-card metric-present"><span class="metric-label">Present today</span><strong>{{present}}</strong><span class="metric-foot">Students marked present</span></article>
+  <article class="metric-card metric-absent"><span class="metric-label">Absent today</span><strong>{{absent}}</strong><span class="metric-foot">Students marked absent</span></article>
+  <article class="metric-card metric-leave"><span class="metric-label">Leave messages</span><strong>{{leave}}</strong><span class="metric-foot">Leave requests submitted</span></article>
+</div>
+<section class="content-section panel-section attendance-list-launch">
+  <div class="section-heading"><div><h3>Student attendance list</h3><p>Open the full list of students and today's attendance status.</p></div><a class="button button-primary" href="{{url_for('student_attendance_list')}}">Student Attendance →</a></div>
+</section>
+<p class="privacy-note">Students can select their batch and submit attendance against a name. This PIN-free page should be used on a supervised institute device or trusted institute network.</p>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<section class="page-heading"><div><span class="eyebrow">STUDENT RECORDS</span><h2>Student attendance</h2><p class="subheading">All active students · Today's status · {{day}}</p></div><a class="button" href="{{url_for('home')}}">← Back to summary</a></section>
+<div class="tablewrap"><table><thead><tr><th>Student name</th><th>Batch</th><th>Batch number</th><th>Today's status</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="student-name-cell">{{r.stu_name}}</td><td><span class="batch-tag">{{r.batch_nm}}</span></td><td class="mono-cell">{{r.batch_no}}</td><td>{% if r.status=='PRE' %}<span class="status-pill status-present">Present</span>{% elif r.status=='ABS' %}<span class="status-pill status-absent">Absent</span>{% elif r.status=='LEAVE MSG' %}<span class="status-pill status-leave">Leave MSG</span>{% else %}<span class="status-pill status-pending">Not saved</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="empty-state">No students imported yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
